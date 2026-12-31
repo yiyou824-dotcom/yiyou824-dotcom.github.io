@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨年轉台器 2027</title>
+<meta name="claude:search" content="2027 跨年晚會轉台器。看全台 13 場跨年晚會現在推估輪到誰、下一組是誰，點了就開直播；可以找歌手、排想看清單、釘選常看的台，也有世界各地煙火的台灣時間。畫面是城市夜空，點一下會放煙火，午夜自動倒數。New Year's Eve countdown and live stream guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#06222b;--card:#0d3541;--line:#1f5361;--ink:#fff4e3;--soft:#a9c6c9;--hot:#ff6b4a;--dark:#2a0d05;--sun:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:16px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:relative;height:clamp(290px,42vh,400px);overflow:hidden;background:linear-gradient(#041a22 0,#0b3f4d 48%,#b9543f 84%,#ff8a5c);cursor:pointer;touch-action:manipulation}
+header canvas,header svg{position:absolute;inset:0;width:100%;height:100%}
+header svg{top:auto;bottom:0;height:46%}
+header .t{position:relative;padding-top:20px;pointer-events:none;text-shadow:0 1px 10px #04161dcc}
+h1{margin:0;font-size:20px;font-weight:900}
+#cd{font:400 clamp(74px,23vw,150px)/1.05 Anton,Impact,sans-serif;margin:6px 0 0;font-variant-numeric:tabular-nums}
+header p{margin:0;font-size:15px}
+#ten{position:fixed;inset:0;z-index:9;display:grid;place-items:center;pointer-events:none;font:400 62vmin/1 Anton,Impact,sans-serif;color:var(--ink);background:#041a22b0}
+</style>
+<header id="sky"><canvas id="fx" aria-hidden="true"></canvas>
+<svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#7d4140" d="M0 180V120h50V96h44v30h40V84h36v40h60v-22h50v28h70V92h40v34h80V88h34v36h60v-26h56v30h40V94h44v32h50v-22h46v76z"/>
+<path fill="#123c48" d="M0 180v-38h36v-24h48v30h30v-46h40v50h46v-28h54v32h40v-20h30v24h20l5-30h-4l5-24h-4l5-24h-4l5-24h-4l5-22h5l3-34 3 34h5l5 22h-4l5 24h-4l5 24h-4l5 24h-4l5 30h34v-34h50v26h38v-44h42v48h50v-26h52v30h36v-50h40v46h46v-22h38v60z"/>
+<path fill="#06222b" d="M0 180v-16h70v-12h60v14h90v-18h56v16h110v-8h80v10h90v-20h60v18h84v-10h100v26z"/>
+<g fill="#ffd27a"><path d="M48 128h6v5h-6zM64 138h6v5h-6zM124 112h6v5h-6zM138 126h6v5h-6zM214 134h6v5h-6zM238 142h6v5h-6zM356 96h8v3h-8zM353 120h14v3h-14zM350 144h20v3h-20zM420 126h6v5h-6zM440 138h6v5h-6zM510 116h6v5h-6zM524 130h6v5h-6zM612 134h6v5h-6zM688 112h6v5h-6zM702 128h6v5h-6zM766 134h6v5h-6z"/></g></svg>
+<div class="w t"><h1>跨年轉台器 2027</h1><div id="cd" role="timer">00:00:00</div><p id="sub">點夜空放煙火</p></div></header>
+<div id="ten" hidden></div>
+
+<style>
+#tv{background:#000;position:sticky;top:0;z-index:5}#tv iframe{display:block;border:0;width:100%;aspect-ratio:16/9;max-height:52vh;margin:auto}
+#tv div{display:flex;align-items:center;gap:12px;padding-block:4px}#tv b{flex:1}#tv a,#tv button{min-height:44px;display:grid;place-items:center;background:none;border:0;text-decoration:underline}
+nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card)}
+nav button{min-height:54px;border:0;background:none;font-weight:700}nav [aria-pressed=true]{background:var(--hot);color:var(--dark);font-weight:900}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:14px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--line);background:none}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:900}
+</style>
+<section id="tv" hidden><iframe id="fr" title="直播" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="w"><b id="tvn"></b><a id="tvl" target="_blank" rel="noopener">到 YouTube 看</a><button id="tvx">關掉</button></div></section>
+<nav aria-label="分頁"><button data-tab="tw">台灣晚會</button><button data-tab="who">找歌手</button><button data-tab="wd">世界煙火</button></nav>
+
+<style>
+main{padding-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px;align-items:start}
+.ch{background:var(--card);border-radius:14px;overflow:hidden}
+.ch.off{background:none;box-shadow:inset 0 0 0 1px var(--line)}.ch.off strong{color:var(--soft)}
+.go{display:block;padding:12px 60px 10px 16px;text-decoration:none}
+.top{position:relative}.top .pin{position:absolute;right:4px;top:4px}
+.pin{width:48px;height:48px;border:0;background:none;font-size:24px;line-height:1;color:var(--soft)}.pin[aria-pressed=true]{color:var(--sun)}
+.go small,.row small{font-size:14px;color:var(--soft);display:block}.go .n{color:var(--ink);font-weight:700}
+.go strong{display:block;font-size:25px;line-height:1.25;font-weight:900}
+.on{color:var(--hot);font-weight:700}
+summary{padding:0 16px;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--soft);cursor:pointer;border-top:1px solid var(--line)}summary::after{content:"＋";margin-left:auto}[open] summary::after{content:"－"}
+.row{display:grid;grid-template-columns:56px 1fr 48px;gap:8px;align-items:center;padding-left:16px;min-height:50px;border-top:1px solid var(--line)}
+.row time{font-weight:700;font-variant-numeric:tabular-nums}.row.past{opacity:.6}.row.now time,.row.now b{color:var(--hot)}
+.row a{padding-block:6px}
+#q{width:100%;height:52px;margin:16px 0 4px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+h2{font-size:20px;margin:18px 0 8px}.box{background:var(--card);border-radius:14px;overflow:hidden}.box .row:first-child{border:0}.msg{color:var(--soft);padding:14px 16px;margin:0}
+footer{background:var(--card);color:var(--soft);font-size:14px;padding-block:20px}footer p{margin:0 0 8px}
+</style>
+<main class="w">
+<section id="tw"><div class="chips" id="hrs" role="group" aria-label="選擇時間"></div><div class="grid" id="list"></div></section>
+<section id="who" hidden><input id="q" type="search" placeholder="輸入歌手，例如：理想混蛋" aria-label="找歌手" autocomplete="off"><div id="res"></div><h2>想看清單</h2><div class="box" id="fav"></div></section>
+<section id="wd" hidden><h2>世界煙火（台灣時間）</h2><div class="grid" id="world"></div></section>
+</main>
+<footer><div class="w"><p>演出時間是依公布的出場順序推估，實際可能差一組，以現場為準。宜蘭場的演出順序沒有公布。</p><p>奧克蘭、巴黎、里約放的是 Sky News 全球連播，不保證會播到。</p><p>節目資料與直播連結整理自 <a href="https://nye2027-party.pages.dev/" target="_blank" rel="noopener">nye2027-party.pages.dev</a>，該站註明時段來自 Threads 網友 smilekate7，2026/12/31 查核。</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),T0=Date.parse('2026-12-31T00:00:00+08:00'),NY=T0+864e5,off=+(self.__off||0),now=()=>Date.now()+off;
+const Y15='15 組輪唱（順序未公布）';
+// 每場：台號, 城市, 影片, 電視頻道, {小時:出場順序}
+const S=[
+[1,'台北','CxXm4gmvFmE','中視 10・36、中天綜合台',{19:'八三夭|5566|THE phoenix',20:'Gummy B|孫盛希|小龍女',21:'麋先生|FRESUKI',22:'戴愛玲',23:'YENA|A-Lin',24:'101 煙火|盧廣仲'}],
+[2,'新北','TpoWVegk_-Q','東森綜合台 32',{19:'江美琪',20:'跨河煙火|范逸臣'}],
+[3,'桃園','zPhqwstPvJU','中視新聞台 154・39、中天娛樂台',{19:'高爾宣 OSN|蕭景鴻（阿弟）|玖壹壹',20:'蕭煌奇|U:NUS',21:'鳳小岳＆壓克力柿子|楊乃文',22:'蘇慧倫|安心亞',23:'八三夭',24:'GX 鼓鼓呂思緯＆蕭秉治'}],
+[4,'新竹','0ha4RoP9cfY','東森戲劇台 40、民視第一台',{19:'香蕉哥哥|L!ght Girls',20:'黃宇寒|呂士軒|郭家瑋',21:'王齊麟|鼓鼓呂思緯',22:'南珉貞|陳華',23:'蕭煌奇',24:'Ozone'}],
+[5,'台中水湳','ARreFcj_WFk','三立都會台 30、台視 8、高點 44',{19:'理想混蛋|蔡亞露',20:'TRASH|公館青少年|冰球樂團',21:'陳忻玥|俞丞＆CED＆tiana|粗大Band',22:'ARKis|孫淑媚',23:'幻藍小熊|周湯豪',24:'跨年煙火|美秀集團|VEWS＆寶寶熊'}],
+[6,'台中麗寶','reytmFj6WWA','華視 12（21:00 起）、三立台灣台 29（22:00 起）',{21:'F.F.O|徐暐翔|帕拉斯',22:'理想混蛋|冰球樂團',23:'Karencici|孫淑媚',24:'跨年煙火|公館青少年|怕胖團'}],
+[7,'嘉義','K40ILwr9-yk','AMC電影台 69',{18:'Angie安吉|ACE',19:'BK&Vigoz|Saturnday',20:'心動家族|禾羽Kimi|Ray黃霆睿',21:'胡恂舞|白安',22:'張文綺|羅時豐',23:'香蕉哥哥|梁文音|9m88',24:'U:NUS'}],
+[8,'台南','sKKEEsO1cRU','TVBS 56、民視台灣台、民視無線台',{18:'illu5ion幻影舞團|OA-IDS KIDS＋芃芃',19:'NEORA from Nee+ studio|POP-CORN Dena',20:'陳華|ARKis|小宇宋念宇',21:'康康|曾瑋中',22:'艾怡良|Dwagie Saturnday',23:'AcQUA源少年|申原昊',24:'邱鋒澤|Solar頌樂|玖壹壹'}],
+[9,'高雄','QpAJGpK2OU0','年代MUCH台 38、壹電視綜合台',{18:'OPEN家族',19:'孫淑媚|Ozone',20:'HUR+|許富凱|Wing Stars',21:'畢書盡|閻奕格',22:'宇宙人|FLOW',23:'TRASH|彭佳慧'}],
+[10,'花蓮','nKZtpu-kq9U','東森超視 33',{19:'ELL&s|沒有才能',20:'洪佩瑜|BARDI|YAPPY',21:'阿卡西檔案局|馬傑森|阿布絲',22:'康士坦的變化球',23:'巫啟賢|溫流',24:'5566'}],
+[11,'台東','tE_Ggfhwon0','Hami Video',{18:'徐佳瑩',19:'彭佳慧',20:'滅火器',21:'蔡健雅',22:'韋禮安',23:'告五人',24:'跨年煙火|圭賢|張惠春'}],
+[12,'雲林','rOB_dCrOqlY','雲林縣政府 YouTube、Facebook',{20:'蕭秉治|小男孩樂團',21:'阿跨面|BK',22:'卓文萱|李子森',23:'李千娜|陳勢安',24:'跨年倒數|理想混蛋'}],
+[13,'宜蘭','ZedaDD-tmMY','聯禾有線電視',{19:Y15,20:Y15,21:Y15,22:Y15,23:Y15,24:'跨年煙火|派偉俊'}]
+].map(([n,c,v,tv,h])=>({n,c,v,tv,a:Object.entries(h).flatMap(([k,s])=>s.split('|').map((x,i,r)=>({n,c,v,x,h:+k,t:k*60+Math.floor(i*60/r.length),id:n+'-'+k+'-'+i})))}));
+const W=[[18,'雪梨','第一輪煙火','澳洲 ABC','mz-QvjKEcxs'],[19,'奧克蘭','天空塔煙火','Sky News 連播','q4VMCe9NDug'],[21,'雪梨','午夜煙火','澳洲 ABC','AqN4OWOlQkA'],[23,'首爾','東大門煙火','首爾市政府','yRyYbJipSfQ'],[24,'香港','維港煙火','香港旅遊發展局','9ZmGmObEO5g'],[24,'新加坡','濱海灣煙火','濱海灣官方','g092OWItdyI'],[25,'曼谷','ICONSIAM 煙火','ICONSIAM 官方','gb88OJ8A-IM'],[28,'杜拜','哈里發塔煙火','哈里發塔官方','e9eUa-Ab06Q'],[31,'巴黎','跨年倒數','Sky News 連播','q4VMCe9NDug'],[32,'倫敦','泰晤士河煙火','BBC','M-HzzLqE8O0'],[35,'里約','海灘煙火','Sky News 連播','q4VMCe9NDug'],[37,'紐約','水晶球降落','時報廣場官方','ndBNcbSdlQk']];
+const all=S.flatMap(s=>s.a).filter(a=>a.x!==Y15).sort((a,b)=>a.t-b.t);
+
+let st={pins:[4,5],fav:[],tab:'tw'};try{Object.assign(st,JSON.parse(localStorage.nye27||'{}'))}catch(e){}
+const save=()=>{try{localStorage.nye27=JSON.stringify(st)}catch(e){}};
+let hour=0;const open=new Set();
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),p2=n=>String(n).padStart(2,'0'),
+ hm=t=>p2(Math.floor(t/60)%24)+':'+p2(t%60),min=()=>Math.floor((now()-T0)/6e4),yt=v=>'https://www.youtube.com/watch?v='+v,
+ left=m=>(m>=60?Math.floor(m/60)+' 小時 ':'')+(m%60?m%60+' 分':''),
+ link=(v,name,cls,h)=>`<a class="${cls}" href="${yt(v)}" target="_blank" rel="noopener" data-v="${v}" data-n="${esc(name)}">${h}</a>`,
+ star=(k,id,on,l)=>`<button class="pin" data-${k}="${id}" aria-pressed="${on}" aria-label="${esc(l)}">${on?'★':'☆'}</button>`;
+
+const row=(a,m,city)=>{const live=liveOf(S[a.n-1],m)===a,past=!live&&a.t<m;
+ return `<div class="row ${live?'now':past?'past':''}"><time>${hm(a.t)}</time>${link(a.v,a.n+' '+a.c,'',`<b>${esc(a.x)}</b>${city?`<small>${a.n} ${a.c}・${live?'推估正在唱':past?'推估唱完了':'約 '+left(a.t-m)+'後'}</small>`:''}`)}${star('fav',a.id,st.fav.includes(a.id),'想看 '+a.x)}</div>`};
+function liveOf(s,m){return s.a.filter(a=>a.t<=m&&a.h===Math.floor(m/60)).pop()}
+
+function draw(){const m=min();
+ document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.tab===st.tab;b.setAttribute('aria-pressed',on);$(b.dataset.tab).hidden=!on});
+ $('hrs').innerHTML=[0,18,19,20,21,22,23,24].map(h=>`<button data-h="${h}" aria-pressed="${h===hour}">${h?hm(h*60):'現在'}</button>`).join('');
+ $('list').innerHTML=[...S].sort((a,b)=>st.pins.includes(b.n)-st.pins.includes(a.n)||a.n-b.n).map(s=>{
+  let big,sm,on=true;
+  if(hour){const x=s.a.filter(a=>a.h===hour);on=x.length>0;big=on?x.map(a=>a.x).join('、'):'沒有排節目';sm=s.tv}
+  else{const c=liveOf(s,m),nx=s.a.find(a=>a.t>m&&(!c||a.x!==c.x));
+   big=c?c.x:nx?'還沒開始':'節目表已結束';on=!!c;sm=nx?`下一組 約 ${hm(nx.t)} ${nx.x}`:c?'最後一組':'可以點進去看直播或重播'}
+  const seen=s.a.filter((a,i)=>!i||a.x!==s.a[i-1].x),pin=st.pins.includes(s.n);
+  return `<article class="ch ${on?'':'off'}"><div class="top">${link(s.v,s.n+' '+s.c,'go',`<small class="n">${s.n} ${s.c}</small><strong>${esc(big)}</strong><small>${esc(sm)}</small>`)}${star('pin',s.n,pin,'釘選 '+s.c)}</div><details data-o="${s.n}" ${open.has(s.n)?'open':''}><summary>整晚節目・電視 ${esc(s.tv)}</summary>${seen.map(a=>row(a,m)).join('')}</details></article>`}).join('');
+ find();
+ const f=all.filter(a=>st.fav.includes(a.id));
+ $('fav').innerHTML=f.length?f.map(a=>row(a,m,1)).join(''):'<p class="msg">在歌手旁邊按星星，就會照時間排在這裡。</p>';
+ $('world').innerHTML=W.map(([h,c,e,src,v])=>{const d=h*60-m,done=d<-20;return `<article class="ch ${done?'off':''}">${link(v,c+' '+e,'go',`<small class="n">${h>24?'1/1 ':''}${hm(h*60)} ${e}</small><strong>${c}</strong><small>${done?'已放完':d<=0?'<span class="on">正在放</span>':'還有 '+left(d)}・${src}</small>`)}</article>`}).join('')}
+function find(){const q=$('q').value.trim().toLowerCase(),m=min(),r=q?all.filter(a=>a.x.toLowerCase().includes(q)):[];
+ $('res').innerHTML=!q?'':r.length?`<div class="box">${r.map(a=>row(a,m,1)).join('')}</div>`:'<p class="msg">今晚的節目表裡找不到這個名字，換個關鍵字試試。</p>'}
+
+// 放在自己的網站時直接在頁面裡播；其他情況開 YouTube
+const embed=/^http/.test(location.protocol)&&!self.claude&&!/claude/.test(location.hostname)&&self===top;
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,tog=(k,v)=>{st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v]};
+ if(d.tab)st.tab=d.tab;else if(d.h)hour=+d.h;else if(d.pin)tog('pins',+d.pin);else if(d.fav)tog('fav',d.fav);
+ else if(b.id==='tvx'){$('fr').src='about:blank';$('tv').hidden=true;return}
+ else{if(d.v&&embed&&!e.metaKey&&!e.ctrlKey){e.preventDefault();$('fr').src='https://www.youtube.com/embed/'+d.v+'?autoplay=1&playsinline=1';$('tvn').textContent=d.n;$('tvl').href=yt(d.v);$('tv').hidden=false;$('tv').scrollIntoView()}return}
+ const sel=['tab','h','pin','fav'].filter(k=>d[k]).map(k=>`[data-${k}="${d[k]}"]`)[0],x=$('hrs').scrollLeft;save();draw();$('hrs').scrollLeft=x;[...document.querySelectorAll(sel)].find(n=>n.offsetParent)?.focus({preventScroll:true})});
+document.addEventListener('toggle',e=>{const o=+e.target.dataset?.o;if(o)e.target.open?open.add(o):open.delete(o)},true);
+$('q').addEventListener('input',find);
+
+// 煙火
+const cv=$('fx'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,C=['#ffd27a','#ff6b4a','#fff4e3','#7fe3dc','#ff9fb2'];let P=[],cw=0,chh=0,last=0,raf=0;
+const size=()=>{const r=devicePixelRatio>1?2:1;cw=cv.clientWidth;chh=cv.clientHeight;cv.width=cw*r;cv.height=chh*r;g.setTransform(r,0,0,r,0,0)};
+const boom=(x,y)=>{if(P.length>900)return;const c=C[Math.random()*5|0],c2=C[Math.random()*5|0],R=1.3+Math.random()*1.5;for(let i=0;i<72;i++){const a=i/36*Math.PI,k=R*(i%2?1:.55);P.push({x,y,a:Math.cos(a)*k,b:Math.sin(a)*k,l:1,c:i%2?c:c2})}if(!raf)raf=requestAnimationFrame(step)};
+const step=()=>{g.clearRect(0,0,cw,chh);g.lineWidth=2;g.lineCap='round';P=P.filter(p=>(p.l-=.013)>0);for(const p of P){p.x+=p.a;p.y+=p.b;p.a*=.982;p.b=p.b*.982+.014;g.globalAlpha=p.l;g.strokeStyle=p.c;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.a*6,p.y-p.b*6);g.stroke()}g.globalAlpha=1;raf=P.length?requestAnimationFrame(step):0};
+size();addEventListener('resize',size);
+$('sky').addEventListener('click',e=>{const r=cv.getBoundingClientRect();if(!still)boom(e.clientX-r.left,e.clientY-r.top)});
+const rnd=()=>boom(cw*(.1+Math.random()*.8),chh*(.12+Math.random()*.4));
+
+let lm=-1,n=0;
+function tick(){const s=Math.ceil((NY-now())/1000),m=min();n++;
+ if(s>0){$('cd').textContent=[s/3600|0,(s/60|0)%60,s%60].map(p2).join(':')}else{$('cd').textContent='2027';$('sub').textContent='新年快樂！點夜空放煙火'}
+ $('ten').hidden=!(s>0&&s<=10);if(s<=10)$('ten').textContent=s;
+ if(!still&&!document.hidden){if(s<=0&&s>-300){rnd();setTimeout(rnd,300);setTimeout(rnd,650)}else if(n%4===1)rnd()}
+ if(m!==lm){lm=m;const a=document.activeElement,k=a?.closest?.('main')&&a.id!=='q';if(!k||a.tagName!=='SUMMARY')draw()}
+ setTimeout(tick,1000-now()%1000+5)}
+tick();
+}</script></body></html>
